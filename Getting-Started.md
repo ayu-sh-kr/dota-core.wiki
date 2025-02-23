@@ -19,7 +19,7 @@ the `selector` to be used for the component.
 import {BaseElement, Component} from '@ayu-sh-kr/dota-core';
 
 @Component({
-    selecter: 'hello-dota',
+    selector: 'hello-dota',
     shadow: false
 })
 class MyComponent extends BaseElement {
@@ -75,6 +75,8 @@ in the html file or withing the typescript and inject it to the html. Both way i
 </body>
 </html>
 ```
+> **Note:** The html tag `hello-dota` is derived from the selector within the `@Component` decorator
+> on the `HelloComponent` class
 
 ```typescript
 document.querySelector('#app')!.innerHTML = `

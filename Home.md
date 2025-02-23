@@ -5,12 +5,12 @@ It provides automation for repetitive tasks such as defining web components, bin
 
 # Installation
 To install this package use the `npm` command below
-```
+```bash
 npm install @ayu-sh-kr/dota-core
 ```
 
 # Creating a Web Component
-```
+```typescript
 import {BaseElement, Component} from '@ayu-sh-kr/dota-core';
 
 @Component({
@@ -35,4 +35,5 @@ class MyComponent extends BaseElement {
 }
 
 ```
+
 

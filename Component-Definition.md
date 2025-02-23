@@ -1,4 +1,4 @@
-# The Component Definition
+_# The `@Component` Decorator
 As discussed on the [Getting-Started](Getting-Started.md) the `@Component` decorator is used for storing metadata
 related to the definition of the component itself. Using the `reflect-metada` library, `dota-core` stores
 information such as html selector of the component, whether component will be rendered in shadow dom or normal
@@ -129,5 +129,39 @@ In this example, the `shadow` property is set to `true`, meaning the `HelloCompo
 </html>
 ```
 
-### BaseElement class
+# `BaseElement` class
+The abstract class `BaseElement` comes up with set of configuration for the custom web components. It covers
+area such as defining `properties` and adding observation for them, `reactivity` for property change. It handles
+when to change dom upon changes to the data encapsulated by the component.
+
+In-short it handle the life cycle of the web component. The lifecycle of a web component consists of several phases,
+each corresponding to specific events and methods that can be used to manage the component's behavior:
+
+### 1. Creation
+This phase occurs when the component is instantiated. The constructor is called, and the component's initial state is set up.
+
+### 2. Connected
+This phase occurs when the component is added to the DOM. The `connectedCallback` method is called, allowing you to perform actions like fetching data or rendering the initial UI.
+
+### 3. Attribute Changes
+This phase occurs when the component's attributes are added, removed, or changed. The `attributeChangedCallback` method is called, allowing you to respond to these changes.
+
+### 4. Disconnected
+This phase occurs when the component is removed from the DOM. The `disconnectedCallback` method is called, allowing you to perform cleanup actions like removing event listeners.
+
+### 5. Adopted
+This phase occurs when the component is moved to a new document. The `adoptedCallback` method is called, allowing you to handle any necessary adjustments.
+
+### Summary
+- **Creation**: Constructor is called.
+- **Connected**: `connectedCallback` is called when added to the DOM.
+- **Attribute Changes**: `attributeChangedCallback` is called when attributes change.
+- **Disconnected**: `disconnectedCallback` is called when removed from the DOM.
+- **Adopted**: `adoptedCallback` is called when moved to a new document.
+
+By implementing these lifecycle methods, you can manage the behavior and state of your web components effectively throughout their lifecycle.
+
+All of the above phases for us is managed by the abstract class `BaseElement` and we can change the 
+particular behavior by overriding the content of `BaseElement`.
+
 

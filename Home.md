@@ -1,0 +1,2 @@
+# Getting Started
+`dota-core` is a tool to create and manage the life cycle of [Web Components](https://developer.mozilla.org/en-US/docs/Web/API/Web_components). It provides automation for repetitive tasks such as defining web components, binding properties on them and adding reactivity.

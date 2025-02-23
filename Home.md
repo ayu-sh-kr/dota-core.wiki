@@ -42,7 +42,7 @@ class MyComponent extends BaseElement {
 
 # Registering the Web Components
 It is important that we register our web components before we use them within our project. Usually one register the web component
-to the component registry but `dota-core` provides a `bootstrap` method to wrap up and define all component at once and
+to the component registry but `dota-core` provides a `bootstrap` method to wrap up and define all component at once, and
 it utilizes the metadata present in the `@Component` decorator to define the component
 
 ```typescript
@@ -57,4 +57,68 @@ bootstrap([
 ]);
 ```
 
+# Using the Web Component
+Once you have registered the web component it's time for using it. We can use it by including the compoment
+in the html file or withing the typescript and inject it to the html. Both way it will work.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Web Component</title>
+</head>
+<body>
+  <hello-dota></hello-dota>
+  <script type="module" src="./path-to-your-component.ts"></script>
+</body>
+</html>
+```
+
+```typescript
+document.querySelector('#app')!.innerHTML = `
+    <hello-dota></hello-dota>
+`
+```
+
+# Sum Up
+Define the component in `hello.component.ts`
+
+```typescript
+import {Component} from '@ayu-sh-kr/dota-core';
+
+@Component({
+    selecter: 'hello-dota',
+    shadow: false
+})
+export class HelloComponent extends BaseElement {
+
+    name = 'dtoa';
+    
+    constructor() {
+        super();
+    }
+    
+    render() {
+        return `Hello ${this.name}`
+    }
+
+}
+```
+
+Import, Register and Serve the component from `main.ts`
+
+```typescript
+import { HelloComponent } from '@pathToSource/hello.component';
+import { bootstrap } from '@ayu-sh-kr/dota-core';
+
+bootstrap([
+    HelloComponent
+]);
+
+document.querySelector('#app')!.innerHTML = `
+    <hello-dota></hello-dota>
+`
+```
 

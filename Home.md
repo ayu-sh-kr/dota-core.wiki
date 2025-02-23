@@ -10,6 +10,11 @@ npm install @ayu-sh-kr/dota-core
 ```
 
 # Creating a Web Component
+To create the web component `dota-core` provides decorators such as `@Component` to manage the component type `shadow` or not, also 
+the `selector` to be used for the component.
+
+>the `selector` to be used for the component. Note that the selector must contain a hyphen (-) and should be in lowercase letters as per Web Components specification.
+
 ```typescript
 import {BaseElement, Component} from '@ayu-sh-kr/dota-core';
 
@@ -33,7 +38,23 @@ class MyComponent extends BaseElement {
     }
 
 }
+```
 
+# Registering the Web Components
+It is important that we register our web components before we use them within our project. Usually one register the web component
+to the component registry but `dota-core` provides a `bootstrap` method to wrap up and define all component at once and
+it utilizes the metadata present in the `@Component` decorator to define the component
+
+```typescript
+// ususal registration
+customElements.define('component-selector', MyComponent);
+
+// with dota-core
+import { bootstrap } from '@ayu-sh-kr/dota-core'
+
+bootstrap([
+    MyComponent1, MyComponent2
+]);
 ```
 
 

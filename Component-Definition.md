@@ -215,3 +215,11 @@ export class HelloComponent extends BaseElement {
 ```html
 <hello-data name="Dota"></hello-data>
 ```
+
+# Sum-up
+
+To define a web component using `dota-core`, follow these key steps:
+
+- **Annotation with `@Component`**: The component must be annotated with the `@Component` decorator, which includes a `selector` property to define the custom HTML tag name for the component.
+- **Constructor Implementation**: The component must implement a constructor that calls `super()` to ensure proper initialization.
+- **Render Method**: The component must provide a `render` method that returns a string representing the HTML or text content of the component. This method is essential for defining the UI of the component.

@@ -41,7 +41,7 @@ Once the components are registered, you can use them in your HTML by including t
 <body>
   <my-component1></my-component1>
   <my-component2></my-component2>
-  <script type="module" src="./path-to-your-components.js"></script>
+  <script type="module" src="main.ts"></script>
 </body>
 </html>
 ```

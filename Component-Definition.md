@@ -164,4 +164,54 @@ By implementing these lifecycle methods, you can manage the behavior and state o
 All of the above phases for us is managed by the abstract class `BaseElement` and we can change the 
 particular behavior by overriding the content of `BaseElement`.
 
+# `render` Method
 
+The `render` method is a crucial part of the `BaseElement` class, serving as an abstract method that must be implemented by any class extending `BaseElement`. This method is designed to define the content of the web component, which can be either HTML or plain text.
+
+#### Key Characteristics
+
+- **Abstract Method**: As an abstract method, `render` does not have an implementation in the `BaseElement` class. Instead, it must be provided by the subclass. This ensures that each component can define its own specific content.
+
+- **Called During `connectedCallback`**: The `render` method is invoked during the `connectedCallback` lifecycle phase. This phase occurs when the component is added to the DOM, making it an ideal time to render the initial UI of the component.
+
+- **Return Type**: The `render` method should return a string. This string represents the HTML or text content that will be inserted into the component's DOM. By returning a string, the method provides a flexible way to define the component's structure and content.
+
+- **Attribute Updates**: The `render` method is also called each time the component's attributes are updated. This ensures that any changes to the component's attributes are reflected in its content. By re-rendering the component when attributes change, the method helps maintain the component's reactivity and ensures that the UI stays in sync with its state.
+
+#### Example Usage
+
+When implementing the `render` method in a subclass, you define the specific HTML or text content that the component should display. For instance, if you have a component that displays a greeting message, the `render` method might return a string containing a `div` element with the message.
+
+By adhering to these principles, the `render` method plays a vital role in defining and updating the content of web components, ensuring they are both dynamic and responsive to changes in their attributes.
+
+```typescript
+import { Component, Property, String } from '@ayu-sh-kr/dota-core';
+
+@Component({
+    selector: 'hello-dota',
+    shadow: true
+})
+export class HelloComponent extends BaseElement {
+
+    @Property({
+        name: 'name',
+        type: String
+    })
+    name!: string;
+
+    constructor() {
+        super();
+    }
+
+    render(): string {
+        return `
+        <h3>Hello ${this.name}</h3>
+        `;
+    }
+
+}
+```
+
+```html
+<hello-data name="Dota"></hello-data>
+```

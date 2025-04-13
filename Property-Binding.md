@@ -81,7 +81,7 @@ In this example, the `name` property is decorated with `@Property`, and its defa
 When the component is created, if no value is provided for the `name` attribute, it will default to `'Dota'`.
 
 
-## Using `@Property` to mapping attribute to property
+## Using `@Property` for mapping attribute to property
 The `@Property` decorator can also be used to map attribute with different name to the property or field.
 
 ```html
